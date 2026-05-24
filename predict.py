@@ -11,7 +11,8 @@ from sklearn.tree import DecisionTreeClassifier
 # Re-train quickly (in a real project, you'd save/load the model)
 iris = load_iris()
 X, y = iris.data, iris.target
-X_train, _, y_train, _ = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+X_train, _, y_train, _ = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y)
 
 model = DecisionTreeClassifier(max_depth=4, random_state=42)
 model.fit(X_train, y_train)
@@ -34,4 +35,6 @@ print("=" * 50)
 for i, (flower, pred) in enumerate(zip(new_flowers, predictions)):
     conf = probabilities[i][pred] * 100
     print(f"\nFlower {i+1}: {flower}")
-    print(f"  → Predicted: {class_names[pred].capitalize()} ({conf:.0f}% confidence)")
+    print(
+        f"  → Predicted: {class_names[pred].capitalize()} ({conf:.0f}% confidence)")
+# this code will predict the class of new iris flowers based on their measurements and print the results with confidence levels.
